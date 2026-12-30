@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id" data-mode="terang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apriansyah Rizqi Setiawan, IT Developer di Cirebon</title>
+<meta name="description" content="IT Developer di Cirebon. Membangun website, aplikasi internal, dan solusi berbasis AI untuk Ocean Space Group.">
+<meta property="og:title" content="Apriansyah Rizqi Setiawan">
+<meta property="og:description" content="IT Developer di Cirebon">
+<meta property="og:type" content="profile">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.jemuran, .kendali, .ajak { display: none; } .tanpa { display: inline; }</style></noscript>
+<script>
+  // Terang atau gelap mengikuti jam di Cirebon, dipasang sebelum halaman tampil.
+  (function (d) {
+    var j = (new Date().getUTCHours() + 7) % 24 + new Date().getUTCMinutes() / 60;
+    d.dataset.mode = j >= 5.5 && j < 18 ? 'terang' : 'gelap';
+    try { if (localStorage.getItem('bahasa') === 'en') d.lang = 'en'; } catch (e) {}
+  })(document.documentElement);
+</script>
+</head>
+<body>
+<!-- Semua teks ditulis dua kali: data-l="id" untuk Indonesia, data-l="en" untuk Inggris. -->
+
+<header class="kolom atas" id="atas">
+  <div class="siapa"><img src="assets/foto.webp" width="32" height="32" alt=""><span>Apriansyah Rizqi Setiawan</span></div>
+  <div class="alat-atas">
+    <span class="jam"><span id="pukul"></span> <span class="tempat"><span data-l="id">di Cirebon</span><span data-l="en">in Cirebon</span></span></span>
+    <button type="button" id="mode">
+      <svg class="i-matahari" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg>
+      <svg class="i-bulan" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2Z"/></svg>
+    </button>
+    <button type="button" id="bahasa"><span data-l="id" lang="en" aria-label="English">EN</span><span data-l="en" lang="id" aria-label="Bahasa Indonesia">ID</span></button>
+  </div>
+</header>
+
+<main>
+  <div class="kolom pembuka">
+    <h1>
+      <span data-l="id">Saya Apriansyah, IT Developer di Cirebon.</span>
+      <span data-l="en">I’m Apriansyah, an IT Developer in Cirebon, Indonesia.</span>
+    </h1>
+    <p>
+      <span data-l="id">Saya membangun website, aplikasi internal, dan solusi berbasis AI untuk <b>Ocean Space Group</b>, sambil menyelesaikan S1 Sistem Informasi.</span>
+      <span data-l="en">I build websites, internal apps and AI-based tools for <b>Ocean Space Group</b>, while finishing a bachelor’s in Information Systems.</span>
+    </p>
+    <p class="ajak">
+      <span data-l="id">Di bawah ini jemuran batik mega mendung, motif khas Cirebon. <span class="tetikus">Kainnya boleh ditarik.</span><span class="sentuh">Kainnya boleh diketuk.</span></span>
+      <span data-l="en">Below is a line of mega mendung, Cirebon’s own batik. <span class="tetikus">Go ahead and pull one.</span><span class="sentuh">Go ahead and tap one.</span></span>
+    </p>
+  </div>
+
+  <div class="jemuran" id="jemuran">
+    <canvas class="tali" aria-hidden="true"></canvas>
+    <canvas class="kain" aria-hidden="true"></canvas>
+    <canvas class="depan" aria-hidden="true"></canvas>
+    <canvas class="rintik" aria-hidden="true"></canvas>
+    <p class="kosong" id="kosong" aria-hidden="true"><span data-l="id">Diangkat dulu, nanti basah</span><span data-l="en">Taken in before it gets wet</span></p>
+  </div>
+  <div class="kolom kendali">
+    <!-- diisi main.js: cuaca Cirebon saat ini, lalu satu celoteh sesuai jam dan keadaan jemuran -->
+    <p class="kabar" id="kabar"><span class="celoteh"><span data-l="id">Mega mendung, batik khas Cirebon.</span><span data-l="en">Mega mendung, Cirebon’s own batik.</span></span></p>
+    <button type="button" id="hujan" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15.5a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17 8.6a3.5 3.5 0 0 1 .3 6.9M9 18.5l-.7 2M13 17.5l-1 3M16.6 18.5l-.7 2"/></svg>
+      <span class="cerah"><span data-l="id">Mendung, angkat jemuran</span><span data-l="en">Clouds coming, take it in</span></span>
+      <span class="basah"><span data-l="id">Sudah reda, jemur lagi</span><span data-l="en">It’s cleared up, hang it out</span></span>
+    </button>
+  </div>
+
+  <!-- 1. Karya -->
+  <section class="bagian">
+  <div class="kolom">
+    <h2><span data-l="id">Karya</span><span data-l="en">Projects</span></h2>
+    <p>
+      <span data-l="id">Lima proyek yang saya kerjakan belakangan ini. Buka salah satunya untuk melihat lebih banyak layar.</span>
+      <span data-l="en">Five things I’ve built recently. Open any of them to see more screens.</span>
+    </p>
+  </div>
+
+  <ul class="proyek" id="proyek">
+      <li class="hp">
+        <div class="panggung"><img src="assets/karya/ontime-1.webp" alt="" width="608" height="1080" loading="lazy"><img src="assets/karya/ontime-2.webp" alt="" width="608" height="1080" loading="lazy"></div>
+        <div class="nama"><img src="assets/karya/ikon-ontime.webp" alt="" width="40" height="40"><div><button type="button" aria-haspopup="dialog">OnTime</button><p><span data-l="id">Absen, jadwal shift, dan cuti karyawan di banyak outlet</span><span data-l="en">Attendance, shifts and leave for staff across many outlets</span></p><div class="tautan"><a href="https://ontime.oceanspace.co.id" target="_blank" rel="noopener" aria-label="OnTime, Web">Web</a><a href="https://apps.apple.com/id/app/ontime-by-ocean-space/id6837040264" target="_blank" rel="noopener" aria-label="OnTime, iOS">iOS</a><a href="https://play.google.com/store/apps/details?id=co.id.oceanspace.ontime" target="_blank" rel="noopener" aria-label="OnTime, Android">Android</a></div></div></div>
+      </li>
+      <li class="web">
+        <div class="panggung"><img src="assets/karya/oceanmall-1.webp" alt="" width="1366" height="850" loading="lazy"><img src="assets/karya/oceanmall-3.webp" alt="" width="608" height="1322" loading="lazy"></div>
+        <div class="nama"><img src="assets/karya/ikon-oceanmall.webp" alt="" width="40" height="40"><div><button type="button" aria-haspopup="dialog">OceanMall</button><p><span data-l="id">Toko online dengan web dan aplikasi HP sendiri</span><span data-l="en">An online store with its own website and mobile app</span></p><div class="tautan"><a href="https://mall.oceanspace.co.id" target="_blank" rel="noopener" aria-label="OceanMall, Web">Web</a><span>iOS</span><a href="https://play.google.com/store/apps/details?id=id.co.oceanspace.mall" target="_blank" rel="noopener" aria-label="OceanMall, Android">Android</a></div></div></div>
+      </li>
+      <li class="web">
+        <div class="panggung"><img src="assets/karya/oceancn-1.webp" alt="" width="1366" height="850" loading="lazy"></div>
+        <div class="nama"><img src="assets/karya/ikon-oceancn.webp" alt="" width="40" height="40"><div><button type="button" aria-haspopup="dialog">oceancn</button><p><span data-l="id">Komponen UI untuk React, Vue, dan Svelte</span><span data-l="en">UI components for React, Vue and Svelte</span></p><div class="tautan"><a href="https://oceanspacedev.github.io/oceancn/" target="_blank" rel="noopener">Website</a></div></div></div>
+      </li>
+      <li class="hp">
+        <div class="panggung"><img src="assets/karya/sam-1.webp" alt="" width="608" height="1080" loading="lazy"><img src="assets/karya/sam-2.webp" alt="" width="608" height="1080" loading="lazy"></div>
+        <div class="nama"><img src="assets/karya/ikon-sam.webp" alt="" width="40" height="40"><div><button type="button" aria-haspopup="dialog">SAM</button><p><span data-l="id">Rencana kunjungan dan check-in GPS untuk sales lapangan</span><span data-l="en">Visit plans and GPS check-ins for field sales teams</span></p><div class="tautan"><a href="https://sam.mediaselularindonesia.com" target="_blank" rel="noopener" aria-label="SAM, Web">Web</a><a href="https://apps.apple.com/id/app/sam-sales-assistant-mobile/id6756772767" target="_blank" rel="noopener" aria-label="SAM, iOS">iOS</a><a href="https://play.google.com/store/apps/details?id=com.mediaselularindonesia.sam" target="_blank" rel="noopener" aria-label="SAM, Android">Android</a></div></div></div>
+      </li>
+      <li class="lebar">
+        <div class="panggung"><img src="assets/karya/ens-1.webp" alt="" width="1366" height="850" loading="lazy"><img src="assets/karya/ens-2.webp" alt="" width="616" height="1092" loading="lazy"></div>
+        <div class="nama"><img src="assets/karya/ikon-ens.webp" alt="" width="40" height="40"><div><button type="button" aria-haspopup="dialog">En’s Collections</button><p><span data-l="id">Website toko emas dan berlian di Cirebon dan Bandung</span><span data-l="en">Site for a gold and diamond jeweller in Cirebon and Bandung</span></p><div class="tautan"><a href="https://ensjewelry.com" target="_blank" rel="noopener">Website</a></div></div></div>
+      </li>
+  </ul>
+
+  <div class="kolom">
+    <h3><span data-l="id">Aplikasi internal kantor</span><span data-l="en">Internal apps at the office</span></h3>
+    <p>
+      <span data-l="id">Sebelas aplikasi untuk Ocean Space, dibuka lewat satu portal bernama <b>CESA</b>. MODUL, LMS, dan WMS saya kerjakan bareng tim.<span class="ajak"> Semuanya ikut dijemur di bawah ini, sentuh salah satu untuk melihat gunanya.</span></span>
+      <span data-l="en">Eleven apps for Ocean Space, all opened from one portal, <b>CESA</b>. MODUL, LMS and WMS were a team effort.<span class="ajak"> They’re all hanging out below. Touch one to see what it does.</span></span>
+    </p>
+  </div>
+
+  <!-- Tanpa JavaScript ini daftar biasa. main.js menggantungnya di tali dan mengayunkannya. -->
+  <div class="kecil" id="kecil">
+    <svg aria-hidden="true"><path/></svg>
+    <ul>
+      <li><button type="button"><img src="assets/karya/ikon-formtransfer.webp" alt="" width="52" height="52" loading="lazy"><span class="guna"><b>Form Transfer</b> <span data-l="id">Pengajuan transfer</span><span data-l="en">Transfer requests and approvals</span></span></button></li>
+      <li><button type="button"><img src="assets/karya/ikon-waste.webp" alt="" width="52" height="52" loading="lazy"><span class="guna"><b>Waste</b> <span data-l="id">Laporan barang terbuang di outlet</span><span data-l="en">Waste reports from each outlet</span></span></button></li>
+      <li><button type="button"><img src="assets/karya/ikon-lead.webp" alt="" width="52" height="52" loading="lazy"><span class="guna"><b>LEAD</b> <span data-l="id">Data calon pembeli dari toko</span><span data-l="en">Sales leads from the stores</span></span></button></li>
+      <li><button type="button"><img src="assets/karya/ikon-manpower.webp" alt="" width="52" height="52" loading="lazy"><span class="guna"><b>Man Power</b> <span data-l="id">Permintaan karyawan baru</span><span data-l="en">Requests for new staff</span></span></button></li>
+      <li><button type="button"><img src="assets/karya/ikon-exit.webp" alt="" width="52" height="52" loading="lazy"><span class="guna"><b>Exit Clearance</b> <span data-l="id">Urusan karyawan yang keluar</span><span data-l="en">Offboarding for leavers</span></span></button></li>
+      <li><button type="button"><img src="assets/karya/ikon-helpdesk.webp" alt="" width="52" height="52" loading="lazy"><span class="guna"><b>Helpdesk</b> <span data-l="id">Laporan kendala dan tiketnya</span><span data-l="en">Issue reports and tickets</span></span></button></li>
+      <li><button type="button"><img src="assets/karya/ikon-dnd.webp" alt="" width="52" height="52" loading="lazy"><span class="guna"><b>DnD</b> <span data-l="id">KPI dan aktivitas kerja</span><span data-l="en">KPIs and daily work</span></span></button></li>
+      <li><button type="button"><img src="assets/karya/ikon-gais.webp" alt="" width="52" height="52" loading="lazy"><span class="guna"><b>GAIS</b> <span data-l="id">Aset dan General Affair</span><span data-l="en">Assets and general affairs</span></span></button></li>
+      <li><button type="button"><img src="assets/karya/ikon-modul.webp" alt="" width="52" height="52" loading="lazy"><span class="guna"><b>MODUL</b> <span data-l="id">Pelatihan dan dokumen kerja</span><span data-l="en">Training and work documents</span></span></button></li>
+      <li><button type="button"><img src="assets/karya/ikon-lms.webp" alt="" width="52" height="52" loading="lazy"><span class="guna"><b>LMS</b> <span data-l="id">Arsip dokumen legal</span><span data-l="en">Legal document archive</span></span></button></li>
+      <li><button type="button"><img src="assets/karya/ikon-wms.webp" alt="" width="52" height="52" loading="lazy"><span class="guna"><b>WMS</b> <span data-l="id">Gudang dan pengiriman</span><span data-l="en">Warehouse and delivery</span></span></button></li>
+    </ul>
+    <p class="kolom isi-kecil" id="isiKecil" aria-hidden="true"></p>
+  </div>
+
+  <div class="kolom">
+    <h3><span data-l="id">Proyek pribadi</span><span data-l="en">Personal projects</span></h3>
+    <p>
+      <span data-l="id">Di luar kantor saya membuat <a href="https://github.com/kungfufafa/layer8" target="_blank" rel="noopener">Layer8</a>, peta server, domain, dan aplikasi yang saling terhubung. Proyek lainnya ada di <a href="https://github.com/kungfufafa" target="_blank" rel="noopener">GitHub saya</a>.</span>
+      <span data-l="en">Outside the office I made <a href="https://github.com/kungfufafa/layer8" target="_blank" rel="noopener">Layer8</a>, a connected map of servers, domains and apps. The rest is on <a href="https://github.com/kungfufafa" target="_blank" rel="noopener">my GitHub</a>.</span>
+    </p>
+  </div>
+  </section>
+
+  <!-- 2. Pengalaman kerja -->
+  <section class="bagian">
+  <div class="kolom">
+    <h2><span data-l="id">Pengalaman kerja</span><span data-l="en">Experience</span></h2>
+    <p>
+      <span data-l="id">Sebelum di Ocean Space, saya mengurus dukungan IT, merancang dan ngoding tampilan aplikasi, dan mengajar.</span>
+      <span data-l="en">Before Ocean Space I ran IT support, designed and coded app interfaces, and taught.</span>
+    </p>
+    <p id="ceritaAwan" hidden>
+      <span data-l="id">Menurut pakemnya, mega mendung digambar dengan tujuh gradasi warna. Peran kerja saya di bawah ini kebetulan juga tujuh, jadi tiap peran menjadi satu lapis: mengajar di tengah, yang sekarang di paling luar. Sentuh salah satu lapisnya.</span>
+      <span data-l="en">By tradition, mega mendung is drawn in seven shades. The roles below happen to add up to seven too, so each one became a layer: teaching at the centre, my current role on the outside. Touch any layer.</span>
+    </p>
+  </div>
+
+  <!-- Digambar awan.js: satu awan mega mendung, tiap lapisnya satu peran di daftar bawah (data-lapis 0 sampai 6). Tanpa JavaScript tidak tampil. -->
+  <div class="awan" id="awan" hidden>
+    <svg aria-hidden="true"></svg>
+    <p class="kolom isi-awan" id="isiAwan" aria-hidden="true"></p>
+  </div>
+
+  <div class="kolom">
+    <div class="kerja">
+      <details name="kerja" open><summary><b>Ocean Space Group</b> <span>IT Developer</span><time>2024 – <span data-l="id">kini</span><span data-l="en">now</span></time></summary>
+        <ul class="peran">
+          <li data-lapis="6"><b>IT Developer</b><time><span data-l="id">Jul 2026 – kini</span><span data-l="en">Jul 2026 – now</span></time><p><span data-l="id">Membangun dan mengelola ekosistem digital grup: web, aplikasi internal, arsitektur sistem, dan solusi berbasis AI untuk kebutuhan lintas unit bisnis.</span><span data-l="en">Building and running the group’s digital ecosystem: web, internal apps, system architecture and AI-based tools used across its business units.</span></p></li>
+          <li data-lapis="5"><b>Web &amp; App Developer</b><time>Jul 2024 – Jun 2026</time><p><span data-l="id">Membangun aplikasi internal untuk kebutuhan manajemen, yang responsif, efisien, dan mudah dikelola tim internal.</span><span data-l="en">Built internal apps for management that are responsive, efficient and easy for the in-house team to run.</span></p></li>
+          <li data-lapis="4"><b>Web Developer</b><time>Jan – Jun 2024</time><p><span data-l="id">Menangani penuh pembuatan landing page untuk sejumlah unit bisnis dalam grup, dari perancangan layout sampai kustomisasi tampilannya.</span><span data-l="en">Fully responsible for landing pages for several business units in the group, from layout design to visual customisation.</span></p></li>
+        </ul></details>
+      <details name="kerja" data-lapis="3"><summary><b>Ide Wisata Bersama</b> <span>IT Support</span><time>2023 – 2024</time></summary>
+        <p><span data-l="id">Menjawab pertanyaan, memperbaiki masalah teknis, dan memasang perangkat keras dan lunak.</span><span data-l="en">Answering questions, fixing technical problems, and setting up hardware and software.</span></p></details>
+      <details name="kerja"><summary><b>Akses Digital</b> <span>UI Engineer</span><time>2021 – 2024</time></summary>
+        <ul class="peran">
+          <li data-lapis="2"><b>UI Engineer</b><time><span data-l="id">Des 2021 – Jan 2024</span><span data-l="en">Dec 2021 – Jan 2024</span></time><p><span data-l="id">Merancang tampilan aplikasi web dan mobile, lalu ngoding frontend-nya sendiri: dari riset kebutuhan, wireframe, desain UI, dan prototipe sampai jadi. Saya juga ikut merawat, menyesuaikan, dan menambah fiturnya. Di antaranya Sistem Akademik AKBID Graha Husada, Teman Pustaka, Bappelitbangda Kab. Cirebon, Elingway.id, Hoofey, dan Gwido.</span><span data-l="en">Designed the interfaces for web and mobile apps, then coded the frontend myself: from user research, wireframes, UI design and prototypes to the finished screens. I also helped maintain them, adjust them and add features. Among them: the academic system for AKBID Graha Husada, Teman Pustaka, Bappelitbangda Kab. Cirebon, Elingway.id, Hoofey and Gwido.</span></p></li>
+          <li data-lapis="1"><b>UI Designer</b><span class="ket"><span data-l="id">magang</span><span data-l="en">internship</span></span><time>Jun – Nov 2021</time><p><span data-l="id">Awal mula saya di sini. Merancang wireframe, membuat desain UI, dan menyusun prototipe.</span><span data-l="en">Where I started here: drawing wireframes, designing interfaces and building prototypes.</span></p></li>
+        </ul></details>
+      <details name="kerja" data-lapis="0"><summary><b>LPK TIKOM</b> <span>IT Trainer</span><time>2019 – 2020</time></summary>
+        <p><span data-l="id">Menyusun kurikulum dan lesson plan berdasarkan SKKNI, lalu mengajarkannya.</span><span data-l="en">Writing curricula and lesson plans on the national competency standards (SKKNI), then teaching them.</span></p></details>
+    </div>
+  </div>
+  </section>
+
+  <!-- 3. Pendidikan -->
+  <section class="kolom bagian">
+    <h2><span data-l="id">Pendidikan</span><span data-l="en">Education</span></h2>
+    <p>
+      <span data-l="id">Sejak 2025 saya kuliah S1 Sistem Informasi di <b>Universitas Catur Insan Cendekia</b>, perkiraan selesai 2027. Sebelumnya saya lulus D3 Manajemen Informatika di kampus yang sama, dengan IPK 3,92 dan tugas akhir terbaik di program studi.</span>
+      <span data-l="en">Since 2025 I’ve been working on a bachelor’s (S1) in Information Systems at <b>Universitas Catur Insan Cendekia</b>, which I expect to finish in 2027. Before that I completed a D3 in Informatics Management there, with a 3.92 GPA and the programme’s best final project.</span>
+    </p>
+
+    <h3><span data-l="id">Paper yang sudah terbit</span><span data-l="en">Published papers</span></h3>
+    <div class="paper">
+      <a href="https://ejournal.gws-tech.id/index.php/jadis/article/view/99" target="_blank" rel="noopener">
+        <b lang="en">Enterprise Architecture Design for an Integrated Inventory System Using TOGAF ADM at PT Media Selular Indonesia</b>
+        <p><span data-l="id">Rancangan sistem stok terpadu untuk distributor produk telekomunikasi, pengganti catatan spreadsheet yang terpisah antara gudang dan outlet.</span><span data-l="en">An integrated inventory system for a telecom products distributor, to replace separate warehouse and outlet spreadsheets.</span></p>
+        <p class="terbit"><span data-l="id">Penulis pertama, Journal of Applied Digital and Information Systems, Juli 2026</span><span data-l="en">First author, Journal of Applied Digital and Information Systems, July 2026</span></p>
+      </a>
+      <a href="https://doi.org/10.54914/jtt.v9i1.619" target="_blank" rel="noopener">
+        <b lang="id">Design System pada Perancangan Antarmuka Perangkat Lunak Sistem Akses Digital</b>
+        <p><span data-l="id">Design system untuk Akses Digital dengan metode Atomic Design, supaya tampilan antar aplikasinya seragam dan lebih cepat dibuat.</span><span data-l="en">A design system for Akses Digital using Atomic Design, so its apps look consistent and take less time to design.</span></p>
+        <p class="terbit"><span data-l="id">Penulis pertama, Jurnal Teknologi Terpadu, Juli 2023</span><span data-l="en">First author, Jurnal Teknologi Terpadu, July 2023, in Indonesian</span></p>
+      </a>
+      <a href="https://garuda.kemdiktisaintek.go.id/documents/detail/3549882" target="_blank" rel="noopener">
+        <b lang="id">Perancangan Aplikasi Undangan Pernikahan Online Berbasis Mobile Menggunakan Flutter</b>
+        <p><span data-l="id">Aplikasi HP untuk Hoofey, supaya pemilik acara bisa mengubah undangan dan mengelola tamu tanpa lewat website.</span><span data-l="en">A mobile app for Hoofey, so hosts can edit their invitation and manage guests without going through the website.</span></p>
+        <p class="terbit"><span data-l="id">Penulis ketiga, Jurnal Manajemen Sistem Informasi, April 2023</span><span data-l="en">Third author, Jurnal Manajemen Sistem Informasi, April 2023, in Indonesian</span></p>
+      </a>
+    </div>
+
+    <h3><span data-l="id">Sertifikat dan kursus</span><span data-l="en">Certificates and courses</span></h3>
+    <p>
+      <span data-l="id">Saya punya sertifikat BNSP untuk <b>IT Software Solution for Business</b> dan <b>Metodologi Pelatihan</b>. Saya juga belajar ethical hacking di Cyber Novice, serta UI/UX di Sanbercode dan Skilvul.</span>
+      <span data-l="en">I’m BNSP certified in <b>IT Software Solution for Business</b> and <b>Training Methodology</b>. I also studied ethical hacking at Cyber Novice, and UI/UX at Sanbercode and Skilvul.</span>
+    </p>
+  </section>
+
+  <!-- 4. Cara kerja -->
+  <section class="kolom bagian">
+    <h2><span data-l="id">Cara kerja</span><span data-l="en">How I work</span></h2>
+    <p>
+      <span data-l="id">Saya mendesain di <span class="merek"><img src="https://cdn.simpleicons.org/figma" alt="" width="14" height="14">Figma</span>, lalu membangunnya dengan <b>PHP</b> dan <b>Laravel</b>, <b>TypeScript</b>, <b>Rust</b>, dan <b>MySQL</b>. Tiap hari saya pakai perangkat <span class="merek"><img src="https://cdn.simpleicons.org/apple/111111" alt="" width="14" height="14">Apple</span> dan browser <span class="merek"><img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos/logos/microsoft-edge.svg" alt="" width="14" height="14">Edge</span>.</span>
+      <span data-l="en">I design in <span class="merek"><img src="https://cdn.simpleicons.org/figma" alt="" width="14" height="14">Figma</span>, then build with <b>PHP</b> and <b>Laravel</b>, <b>TypeScript</b>, <b>Rust</b> and <b>MySQL</b>. Day to day I use <span class="merek"><img src="https://cdn.simpleicons.org/apple/111111" alt="" width="14" height="14">Apple</span> devices and the <span class="merek"><img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos/logos/microsoft-edge.svg" alt="" width="14" height="14">Edge</span> browser.</span>
+    </p>
+    <p>
+      <span data-l="id">Ngodingnya bareng <span class="merek"><img src="https://cdn.simpleicons.org/claude" alt="" width="14" height="14">Claude</span>, <span class="merek"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/codex-color.svg" alt="" width="14" height="14">Codex</span>, <span class="merek"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/gemini-color.svg" alt="" width="14" height="14">Gemini</span>, dan <span class="merek"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/grok.svg" alt="" width="14" height="14">Grok</span>, dengan <span class="merek penuh"><img src="https://t3.codes/apple-touch-icon.png" alt="" width="14" height="14">T3&nbsp;Code</span> sebagai orkestratornya. AI membantu menulis kode, tapi memahami masalah, merancang sistem, dan mengecek hasilnya tetap bagian saya. Website ini juga saya bangun begitu, bareng Claude.</span>
+      <span data-l="en">I code with <span class="merek"><img src="https://cdn.simpleicons.org/claude" alt="" width="14" height="14">Claude</span>, <span class="merek"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/codex-color.svg" alt="" width="14" height="14">Codex</span>, <span class="merek"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/gemini-color.svg" alt="" width="14" height="14">Gemini</span> and <span class="merek"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/grok.svg" alt="" width="14" height="14">Grok</span>, orchestrated through <span class="merek penuh"><img src="https://t3.codes/apple-touch-icon.png" alt="" width="14" height="14">T3&nbsp;Code</span>. AI helps write the code, but understanding the problem, designing the system and checking the result are still my part. This website was made that way too, with Claude.</span>
+    </p>
+  </section>
+
+  <!-- 5. Kontak -->
+  <section class="akhir" aria-label="Kontak">
+    <svg class="tali-akhir" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6Q500 40 1000 6" vector-effect="non-scaling-stroke"/></svg>
+    <div class="kertas" id="kertas">
+      <img class="jepit" id="jepit" alt="" width="24" height="48">
+      <p><span data-l="id">Ada yang mau dibangun, atau sekadar tanya?</span><span data-l="en">Got something to build, or just a question?</span></p>
+      <a href="mailto:apriansyah@rizqis.com">apriansyah@rizqis.com</a>
+      <button type="button" id="salin"><span class="s1"><span data-l="id">Salin alamat</span><span data-l="en">Copy address</span></span><span class="s2"><span data-l="id">Tersalin</span><span data-l="en">Copied</span></span></button>
+    </div>
+  </section>
+</main>
+
+<footer class="kolom">
+  <p><span data-l="id">Terima kasih sudah mampir.<span class="ajak"> Kalau nanti hujan, tolong angkat jemurannya ya.</span></span><span data-l="en">Thanks for stopping by.<span class="ajak"> If it starts to rain, please take the laundry in.</span></span></p>
+  <!-- Diisi main.js dari /api/tamu (worker.js): jumlah kunjungan dan jemuran kecil tujuh hari terakhir. Tetap tersembunyi kalau API-nya tidak ada. -->
+  <p class="tamu" id="tamu" hidden><span id="isiTamu"></span><span class="seminggu" id="seminggu" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="6"><svg viewBox="0 0 64 26" aria-hidden="true"></svg></span></p>
+  <p>© 2026 Apriansyah Rizqi Setiawan <a class="ajak" href="https://open-meteo.com/" target="_blank" rel="noopener"><span data-l="id">Cuaca dari Open-Meteo</span><span data-l="en">Weather data by Open-Meteo</span></a> <a href="#atas"><span data-l="id"><span class="ajak">Balik ke jemuran</span><span class="tanpa">Balik ke atas</span></span><span data-l="en"><span class="ajak">Back to the laundry</span><span class="tanpa">Back to top</span></span></a></p>
+</footer>
+
+<dialog id="detail" class="detail" aria-label="Detail proyek">
+  <div class="tombol">
+    <button type="button" id="mundur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+    <button type="button" id="maju"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+    <button type="button" id="tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+  </div>
+  <article hidden>
+    <div class="layar" tabindex="0" role="group" aria-label="OnTime">
+      <img src="assets/karya/ontime-1.webp" width="608" height="1080" alt="Absen masuk dan pulang" loading="lazy">
+      <img src="assets/karya/ontime-2.webp" width="608" height="1080" alt="Pengajuan cuti, lembur, dan tukar shift" loading="lazy">
+      <img src="assets/karya/ontime-3.webp" width="608" height="1080" alt="Persetujuan atasan" loading="lazy">
+      <img src="assets/karya/ontime-4.webp" width="608" height="1080" alt="Jadwal shift tim" loading="lazy">
+    </div>
+    <div class="isi">
+      <div><h2>OnTime</h2><p><span data-l="id">Absen, jadwal shift, dan cuti karyawan di banyak outlet</span><span data-l="en">Attendance, shifts and leave for staff across many outlets</span></p></div>
+      <div>
+        <p><span data-l="id">Karyawan absen dari HP di outlet tempatnya bertugas, bisa dengan selfie dan cek lokasi. Cuti, lembur, dan tukar shift diajukan di aplikasi yang sama, lalu disetujui atasannya.</span><span data-l="en">Staff clock in from their phone at the outlet they’re assigned to, with an optional selfie and location check. Leave, overtime and shift swaps are requested in the same app, then approved by their manager.</span></p>
+        <p><span data-l="id">Yang saya bangun: aplikasi Android dan iOS, web admin, dan API-nya.</span><span data-l="en">What I built: the Android and iOS apps, the web admin and the API.</span></p>
+        <p class="teknologi">Laravel, Filament, React Native</p>
+        <div class="tautan">
+          <a href="https://ontime.oceanspace.co.id" target="_blank" rel="noopener">Web admin</a>
+          <a href="https://apps.apple.com/id/app/ontime-by-ocean-space/id6837040264" target="_blank" rel="noopener">App Store</a>
+          <a href="https://play.google.com/store/apps/details?id=co.id.oceanspace.ontime" target="_blank" rel="noopener">Play Store</a>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article hidden>
+    <div class="layar" tabindex="0" role="group" aria-label="OceanMall">
+      <img src="assets/karya/oceanmall-1.webp" width="1366" height="850" alt="Beranda toko di web" loading="lazy">
+      <img src="assets/karya/oceanmall-3.webp" width="608" height="1322" alt="Beranda toko di aplikasi HP" loading="lazy">
+      <img src="assets/karya/oceanmall-2.webp" width="1366" height="850" alt="Halaman produk" loading="lazy">
+    </div>
+    <div class="isi">
+      <div><h2>OceanMall</h2><p><span data-l="id">Toko online dengan web dan aplikasi HP sendiri</span><span data-l="en">An online store with its own website and mobile app</span></p></div>
+      <div>
+        <p><span data-l="id">Toko untuk aksesori HP, audio, dan smartwatch. Web dan aplikasinya berbagi satu akun dan satu keranjang, dengan stok dari beberapa gudang.</span><span data-l="en">A store for phone accessories, audio and smartwatches. The website and the app share one account and one cart, with stock from several warehouses.</span></p>
+        <p><span data-l="id">Yang saya bangun: toko di web, aplikasi Android dan iOS, dan panel admin untuk pesanan dan stok.</span><span data-l="en">What I built: the web store, the Android and iOS apps, and the admin panel for orders and stock.</span></p>
+        <p class="teknologi">Laravel, Vue, React Native</p>
+        <div class="tautan">
+          <a href="https://mall.oceanspace.co.id" target="_blank" rel="noopener"><span data-l="id">Buka web</span><span data-l="en">Open website</span></a>
+          <a href="https://play.google.com/store/apps/details?id=id.co.oceanspace.mall" target="_blank" rel="noopener">Play Store</a>
+          <a href="https://github.com/oceanspacedev/oceanmall" target="_blank" rel="noopener">GitHub</a>
+          <p><span data-l="id">Versi iOS belum ada di App Store.</span><span data-l="en">The iOS version isn’t on the App Store yet.</span></p>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article hidden>
+    <div class="layar" tabindex="0" role="group" aria-label="oceancn">
+      <img src="assets/karya/oceancn-1.webp" width="1366" height="850" alt="Beranda oceancn" loading="lazy">
+      <img src="assets/karya/oceancn-2.webp" width="1366" height="850" alt="Komponen Data Table" loading="lazy">
+      <img src="assets/karya/oceancn-3.webp" width="1366" height="850" alt="Komponen Chart, tampilan gelap" loading="lazy">
+    </div>
+    <div class="isi">
+      <div><h2>oceancn</h2><p><span data-l="id">Komponen UI untuk React, Vue, dan Svelte</span><span data-l="en">UI components for React, Vue and Svelte</span></p></div>
+      <div>
+        <p><span data-l="id">65 komponen dengan nama dan tampilan yang sama di tiga framework, supaya aplikasi yang berbeda tetap terasa satu keluarga. Kodenya masuk ke proyek, jadi bebas diubah.</span><span data-l="en">65 components with the same names and looks in all three frameworks, so different apps still feel like one family. The code lives in your project, so you can change anything.</span></p>
+        <p><span data-l="id">Bisa dipasang lewat AI: cukup tempel satu perintah di Claude Code, Codex, atau Cursor.</span><span data-l="en">AI can install it: paste one prompt into Claude Code, Codex or Cursor.</span></p>
+        <p class="teknologi">TypeScript, React, Vue, Svelte</p>
+        <a href="https://oceanspacedev.github.io/oceancn/" target="_blank" rel="noopener"><span data-l="id">Buka website-nya</span><span data-l="en">Open the website</span></a>
+      </div>
+    </div>
+  </article>
+  <article hidden>
+    <div class="layar" tabindex="0" role="group" aria-label="SAM">
+      <img src="assets/karya/sam-1.webp" width="608" height="1080" alt="Tugas hari ini" loading="lazy">
+      <img src="assets/karya/sam-2.webp" width="608" height="1080" alt="Rencana kunjungan" loading="lazy">
+      <img src="assets/karya/sam-3.webp" width="608" height="1080" alt="Check-in dan check-out di outlet" loading="lazy">
+      <img src="assets/karya/sam-4.webp" width="608" height="1080" alt="Riwayat kunjungan" loading="lazy">
+    </div>
+    <div class="isi">
+      <div><h2>SAM</h2><p><span data-l="id">Rencana kunjungan dan check-in GPS untuk sales lapangan</span><span data-l="en">Visit plans and GPS check-ins for field sales teams</span></p></div>
+      <div>
+        <p><span data-l="id">Sales menyusun rencana kunjungan, check-in di outlet dengan GPS, lalu mencatat hasilnya. Outlet baru didaftarkan langsung dari lapangan, lengkap dengan fotonya. Dipakai tim sales PT Media Selular Indonesia.</span><span data-l="en">Sales reps plan their visits, check in at each outlet by GPS and log the result. New outlets are registered on the spot, photos included. Used by the sales team at PT Media Selular Indonesia.</span></p>
+        <p><span data-l="id">Yang saya bangun: aplikasi Android dan iOS, web admin, dan API-nya.</span><span data-l="en">What I built: the Android and iOS apps, the web admin and the API.</span></p>
+        <p class="teknologi">Laravel, Filament, React Native</p>
+        <div class="tautan">
+          <a href="https://sam.mediaselularindonesia.com" target="_blank" rel="noopener">Web admin</a>
+          <a href="https://apps.apple.com/id/app/sam-sales-assistant-mobile/id6756772767" target="_blank" rel="noopener">App Store</a>
+          <a href="https://play.google.com/store/apps/details?id=com.mediaselularindonesia.sam" target="_blank" rel="noopener">Play Store</a>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article hidden>
+    <div class="layar" tabindex="0" role="group" aria-label="En’s Collections">
+      <img src="assets/karya/ens-1.webp" width="1366" height="850" alt="Beranda En’s Collections" loading="lazy">
+      <img src="assets/karya/ens-2.webp" width="616" height="1092" alt="Beranda di HP" loading="lazy">
+      <img src="assets/karya/ens-3.webp" width="1366" height="850" alt="Panduan memilih cincin nikah" loading="lazy">
+    </div>
+    <div class="isi">
+      <div><h2>En’s Collections</h2><p><span data-l="id">Website toko emas dan berlian di Cirebon dan Bandung</span><span data-l="en">Site for a gold and diamond jeweller in Cirebon and Bandung</span></p></div>
+      <div>
+        <p><span data-l="id">Toko perhiasan dengan tiga cabang. Situsnya sengaja tanpa harga dan keranjang: tiap koleksi mengarah ke chat WhatsApp atau kunjungan ke toko.</span><span data-l="en">A jeweller with three stores. The site has no prices or cart on purpose: every collection leads to a WhatsApp chat or a store visit.</span></p>
+        <p><span data-l="id">Ada juga panduan memilih cincin dan mengukur ukuran jari.</span><span data-l="en">It also has guides on choosing a ring and finding the right size.</span></p>
+        <p class="teknologi">Rust, React, Tailwind CSS</p>
+        <a href="https://ensjewelry.com" target="_blank" rel="noopener"><span data-l="id">Buka website-nya</span><span data-l="en">Open the website</span></a>
+      </div>
+    </div>
+  </article>
+</dialog>
+<script src="jemuran.js"></script>
+<script src="main.js"></script>
+<script src="awan.js"></script>
+</body>
+</html>

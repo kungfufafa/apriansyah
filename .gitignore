@@ -1,0 +1,15 @@
+# Wrangler dan dependensi lokal
+.wrangler/
+node_modules/
+
+# Variabel lingkungan lokal
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.dev.vars.example
+!.env.example
+
+# Pengaturan lokal
+.claude/
+.DS_Store

@@ -1,0 +1,17 @@
+{
+  // Cloudflare Workers: situs statis di public/ ditambah satu API kecil di worker.js (penghitung kunjungan).
+  //   Pratinjau lokal   npx wrangler@4.177.0 dev      (memakai database lokal di .wrangler/, tidak menyentuh yang tayang)
+  //   Tayang            npx wrangler@4.177.0 login, lalu npx wrangler@4.177.0 deploy
+  // "name" menjadi bagian alamatnya: <name>.<subdomain-akun>.workers.dev
+  "name": "website-profil",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+
+  // Hanya isi folder ini yang bisa dibuka orang. worker.js, cadangan, dan file lain di luar public/ tidak ikut tayang.
+  "assets": { "directory": "./public/", "binding": "ASSETS" },
+
+  // Hitungan kunjungan disimpan di D1, database SQLite milik Cloudflare.
+  // database_id sengaja belum ada: saat deploy pertama wrangler membuat database bernama database_name dan menuliskan id-nya ke sini.
+  // Deploy berikutnya memakai database yang sama (dicari lewat namanya), jadi hitungannya tidak kembali ke nol.
+  "d1_databases": [{ "binding": "DB", "database_name": "website-profil" }]
+}

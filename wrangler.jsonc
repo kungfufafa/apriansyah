@@ -2,16 +2,19 @@
   // Cloudflare Workers: situs statis di public/ ditambah satu API kecil di worker.js (penghitung kunjungan).
   //   Pratinjau lokal   npx wrangler@4.177.0 dev      (memakai database lokal di .wrangler/, tidak menyentuh yang tayang)
   //   Tayang            npx wrangler@4.177.0 login, lalu npx wrangler@4.177.0 deploy
-  // "name" menjadi bagian alamatnya: <name>.<subdomain-akun>.workers.dev
   "name": "website-profil",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
+
+  // Alamat situsnya. Zona rizqis.com ada di akun Cloudflare yang sama, jadi saat deploy wrangler sendiri yang membuat catatan DNS dan sertifikat HTTPS-nya.
+  // Karena "routes" diisi, alamat <name>.<subdomain-akun>.workers.dev tidak ikut dinyalakan: situs ini hanya punya satu alamat.
+  "routes": [{ "pattern": "apriansyah.rizqis.com", "custom_domain": true }],
 
   // Hanya isi folder ini yang bisa dibuka orang. worker.js, cadangan, dan file lain di luar public/ tidak ikut tayang.
   "assets": { "directory": "./public/", "binding": "ASSETS" },
 
   // Hitungan kunjungan disimpan di D1, database SQLite milik Cloudflare.
-  // database_id sengaja belum ada: saat deploy pertama wrangler membuat database bernama database_name dan menuliskan id-nya ke sini.
-  // Deploy berikutnya memakai database yang sama (dicari lewat namanya), jadi hitungannya tidak kembali ke nol.
-  "d1_databases": [{ "binding": "DB", "database_name": "website-profil" }]
+  // Database-nya dibuat wrangler saat deploy pertama. database_id menunjuk ke database itu, jadi setiap deploy berikutnya memakai database yang sama dan hitungannya tidak kembali ke nol.
+  // wrangler dev tetap memakai database lokal di .wrangler/.
+  "d1_databases": [{ "binding": "DB", "database_name": "website-profil", "database_id": "26c8d88a-011d-4619-b5be-f3cef9c5e6df" }]
 }

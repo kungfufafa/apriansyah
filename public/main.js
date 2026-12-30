@@ -36,17 +36,13 @@
     sore: ['Sudah sore, sebentar lagi diangkat.', 'It’s late afternoon. They’ll come in soon.'],
     malam: ['Sudah malam, jemurannya lupa diangkat.', 'It’s night and I forgot to take them in.'],
     mendung: ['Mendung begini, keringnya lama.', 'Overcast like this, they’ll take a while to dry.'],
-    hujan: ['Tolong angkat jemurannya, nanti basah.', 'Please take the laundry in before it gets wet.'],
+    hujan: ['Waduh, batiknya bisa basah!', 'Oh no, the batik might get wet!'],
     aman: ['Jemurannya sudah aman di dalam.', 'The laundry is safe inside.'],
     dibantu: ['Terima kasih sudah bantu angkat.', 'Thanks for helping take it in.'],
     padahal: ['Padahal di Cirebon tidak hujan.', 'It isn’t actually raining in Cirebon, though.'],
     lepas: ['Jepitannya lepas satu.', 'One peg just popped.'],
     jatuh: ['Yah, jatuh. Harus dicuci lagi.', 'Down it goes. Back in the wash.'],
     pasang: ['Jepitannya sudah dipasang lagi.', 'The peg is back on.']
-  };
-  var TOMBOL = { // tulisan tombol: pura-pura mendung, atau memang sedang hujan
-    cerah: [['Mendung, angkat jemuran', 'Clouds coming, take it in'], ['Hujan, angkat jemuran', 'It’s raining, take it in']],
-    basah: [['Sudah reda, jemur lagi', 'It’s cleared up, hang it out'], ['Nekat, jemur lagi', 'Hang it out anyway']]
   };
   function langit(k) { return LANGIT[k] || (k >= 95 ? ['hujan petir', 'stormy'] : (k >= 61 && k <= 67) || (k >= 80 && k <= 82) ? ['hujan', 'raining'] : k >= 51 && k <= 57 ? ['gerimis', 'drizzling'] : null); }
   function keadaan() { // celoteh mengikuti langit Cirebon kalau cuacanya diketahui, selain itu mengikuti jam
@@ -59,8 +55,13 @@
     if (!k || !J) return;
     if (cuaca) {
       l = langit(cuaca.kode);
-      f = '<span class="fakta">' + dua('Di Cirebon sekarang ' + cuaca.suhu + '°' + (l ? ', ' + l[0] : '') + (tenang ? '. Anginnya ' : '. Kainnya ikut angin di sana, ') + cuaca.angin + ' km/jam.',
-        'It’s ' + cuaca.suhu + '°' + (l ? ' and ' + l[1] : '') + ' in Cirebon.' + (tenang ? ' The wind is at ' : ' The cloth follows the wind there, ') + cuaca.angin + ' km/h.') + '</span>';
+      var ikon = cuaca.basah ? 'M5 15a4 4 0 0 1 1-8 6 6 0 0 1 12 2 3 3 0 0 1 1 6M9 15l-2 5m7-5-2 5m6-2-1 3'
+        : cuaca.kode === 0 ? 'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1'
+        : 'M6 18a5 5 0 0 1 0-10 6 6 0 0 1 12 2 4 4 0 0 1 0 8Z';
+      f = '<span class="fakta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + ikon + '"/></svg>' +
+        '<strong>Cirebon ' + cuaca.suhu + '°C</strong>' + (l ? dua(l[0], l[1]) : '') +
+        '<span class="angin"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M4 16h9a3 3 0 1 1-3 3"/></svg>' +
+        dua(cuaca.angin + ' km/jam', cuaca.angin + ' km/h') + '</span></span>';
     }
     k.innerHTML = f + '<span class="celoteh">' + dua(c[0], c[1]) + '</span>';
   }
@@ -69,8 +70,6 @@
     cuaca = x; cuaca.basah = b; kuat = jepit(0.3 + (x.angin + x.tiup) / 60, 0.3, 1.15);
     if (J) J.cuaca(kuat, b ? 0.3 : 0);
     akar.style.setProperty('--angin', kuat.toFixed(2)); // awan karier hanyut secepat angin yang sama
-    document.querySelector('#hujan .cerah').innerHTML = dua.apply(null, TOMBOL.cerah[b]);
-    document.querySelector('#hujan .basah').innerHTML = dua.apply(null, TOMBOL.basah[b]);
     tulisKabar();
   }
   function muatCuaca() {

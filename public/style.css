@@ -55,35 +55,76 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .tanpa, .tanpa-jemuran .jemuran, .tanpa-jemuran .kendali, .tanpa-jemuran .ajak { display: none; }
 .tanpa-jemuran .tanpa { display: inline; }
 
-/* Cuaca Cirebon selebar kolom, lalu di bawahnya celoteh dan tombolnya sebaris. */
-.kendali { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 24px; font-size: 14px; line-height: 21px; }
-.kabar { display: contents; }
-.fakta { grid-column: 1 / -1; color: var(--tinta); text-wrap: pretty; }
-.celoteh { min-width: 0; text-wrap: pretty; }
-.kendali button { grid-column: 2; white-space: nowrap; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 12px; border-radius: 10px; background: var(--naik); color: var(--tinta); font-weight: 500; transition: transform .15s var(--lengkung); }
+/* Cuaca dan kendali jemuran */
+.kendali { text-align: center; font-size: 15px; line-height: 24px; text-wrap: balance; }
+.kabar { display: inline; }
+.fakta, .angin { display: flex; align-items: center; gap: 6px; }
+.fakta { justify-content: center; flex-wrap: wrap; font-size: 14px; margin-bottom: 4px; }
+.fakta strong { font-weight: 500; }
+.fakta > [data-l]::before { content: "· "; }
+.angin { margin-left: 6px; white-space: nowrap; }
+.kendali button {
+  position: relative; white-space: nowrap; color: var(--tinta); font-weight: 500;
+  text-decoration: underline; text-decoration-color: var(--tali); text-underline-offset: 4px;
+}
+.kendali button::after { content: ""; position: absolute; inset: -10px 0; }
+.kendali button:hover { text-decoration-color: currentColor; }
 .kendali button:active { transform: scale(.975); }
 .basah, .hujan .cerah, .sentuh { display: none; }
 @media (hover: none) { .tetikus { display: none; } .sentuh { display: inline; } }
 .hujan .basah { display: inline; }
 
-/* Galeri: layar asli tiap proyek di atas panggung polos, seluruh kartu membuka detail. */
+/* Galeri proyek */
 .proyek { display: grid; grid-template-columns: repeat(12, 1fr); gap: 44px 20px; width: min(1080px, 100% - 48px); margin: 32px auto 0; }
 .proyek li { position: relative; min-width: 0; border-radius: 16px; }
 .proyek .hp { grid-column: span 5; } .proyek .web { grid-column: span 7; } .proyek .lebar { grid-column: span 12; }
-.panggung { position: relative; height: 380px; border-radius: 16px; background: var(--naik); overflow: hidden; }
-.panggung img { position: absolute; height: auto; border-radius: 10px; box-shadow: 0 0 0 1px var(--garis), 0 8px 24px rgba(0, 0, 0, .1); transition: translate .35s var(--lengkung); }
-.proyek li:hover .panggung img { translate: 0 -6px; }
-.hp .panggung img { top: 28px; width: calc(50% - 35px); }
-.hp .panggung img:first-child { left: 28px; } .hp .panggung img:last-child { right: 28px; }
-.web .panggung img { top: 28px; left: 28px; width: calc(100% - 56px); min-width: 520px; }
-.web .panggung img + img { top: 84px; left: auto; right: 20px; width: 172px; min-width: 0; box-shadow: 0 0 0 1px var(--garis), 0 12px 36px rgba(0, 0, 0, .22); }
-.lebar .panggung { height: 440px; }
-.lebar .panggung img { top: 32px; left: 32px; width: calc(72% - 42px); }
-.lebar .panggung img + img { left: auto; right: 32px; width: calc(28% - 32px); }
+.panggung {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: 20px;
+  aspect-ratio: 1.12; container-type: inline-size;
+}
+.web .panggung { aspect-ratio: 1.582; }
+.lebar .panggung { aspect-ratio: 2.12; }
+.ontime { background: url(assets/karya/jam.svg) center/cover, linear-gradient(135deg,#ff9c89,#ff413f 52%,#b30733); }
+.sam { background: url(assets/karya/rute.svg) center/cover, linear-gradient(125deg,#ffbc5a,#ff6626 60%,#ee4314); }
+.oceanmall { background: linear-gradient(135deg,#b2efff,#579aff 50%,#184bc5); }
+.oceanmall::before {
+  content: ""; position: absolute; inset: -80% -20% 36%; border-radius: 50%;
+  box-shadow: 0 0 0 6cqw #ffffff21, 0 0 0 13cqw #ffffff21, 0 0 0 21cqw #ffffff21;
+  rotate: -22deg;
+}
+.oceancn {
+  background: radial-gradient(#ffffff45 1px, transparent 1.3px) 0 0 / 16px 16px,
+    radial-gradient(ellipse at bottom right,#665dea,#292947 56%,#10101b);
+}
+.ens {
+  background: linear-gradient(125deg,#99755b,#e6ccb0 18%,#fff6e7 30%,#d8b698 51%,#a88164 69%,#f9e3c9 90%);
+}
+.panggung img, .bingkai-hp {
+  position: absolute; height: auto; box-shadow: 0 2cqw 4cqw -1cqw #1b0e2345, 0 .4cqw 1cqw #24162c30;
+  transition: translate .5s var(--lengkung);
+}
+.bingkai-hp { overflow: hidden; width: 45%; top: 21%; left: 6%; border-radius: 5cqw 5cqw 0 0; rotate: -8deg; }
+.bingkai-hp + .bingkai-hp { left: 53%; top: 34%; }
+.bingkai-hp img { display: block; position: static; width: 126.66%; margin: -53.75% 0 0 -13.33%; box-shadow: none; }
+.sam .bingkai-hp { width: 42%; top: 23%; left: 5%; rotate: 8deg; border-radius: 4cqw; }
+.sam .bingkai-hp + .bingkai-hp { top: 6%; left: 50%; }
+.sam img { width: 147.57%; margin: -74.76% 0 -5.83% -23.79%; }
+:where(.web) .panggung img, :where(.lebar) .panggung img { width: 81%; top: 13%; left: 6%; border-radius: 1.4cqw; border: .45cqw solid #ffffff85; }
+:where(.web) .panggung img + img, :where(.lebar) .panggung img + img {
+  width: 22%; top: 23%; left: 73%; border: .55cqw solid #19191c; border-radius: 2.5cqw;
+}
+.oceancn img { width: 79%; top: 9%; left: 5%; }
+.oceancn img + img { width: 54%; top: 39%; left: 42%; border-radius: 1cqw; border: .25cqw solid #444451; }
+.ens img { width: 65%; left: 9%; top: 11%; border-radius: 1cqw; }
+.ens img + img { width: 20%; left: 71%; top: 20%; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .proyek li:hover .panggung > * { translate: 0 -1cqw; }
+  .proyek li:hover .panggung > :last-child { translate: 0 -2cqw; }
+}
 .nama { display: flex; gap: 14px; margin-top: 14px; }
 .nama img { flex: none; border-radius: 9px; box-shadow: 0 1px 2px rgba(0, 0, 0, .14), 0 0 0 1px rgba(0, 0, 0, .07); }
 .nama div { flex: 1; min-width: 0; }
-.nama button { display: block; font-weight: 500; line-height: 22px; color: var(--tinta); text-align: left; }
+.nama button { display: block; font-weight: 600; font-size: 20px; line-height: 26px; margin-bottom: 3px; color: var(--tinta); text-align: left; }
 .nama button::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .nama button:focus-visible { outline: none; }
 .proyek li:has(button:focus-visible) { outline: 2px solid var(--tinta); outline-offset: 6px; }
@@ -249,15 +290,12 @@ html:has(.detail[open]) { overflow: hidden; }
 @media (max-width: 860px) { /* satu kartu per baris */
   .proyek { grid-template-columns: minmax(0, 1fr); gap: 36px; max-width: 600px; }
   .proyek li.hp, .proyek li.web, .proyek li.lebar { grid-column: 1 / -1; }
-  .lebar .panggung { height: 380px; }
+  .lebar .panggung { aspect-ratio: 1.5; }
+  .ens img { width: 86%; left: 4%; top: 10%; }
+  .ens img + img { width: 27%; left: 69%; top: 24%; }
 }
 @media (max-width: 560px) {
   .proyek { width: calc(100% - 40px); margin-top: 24px; }
-  .panggung, .lebar .panggung { height: 300px; }
-  .hp .panggung img { top: 20px; width: calc(50% - 26px); }
-  .hp .panggung img:first-child { left: 20px; } .hp .panggung img:last-child { right: 20px; }
-  .web .panggung img, .lebar .panggung img { top: 20px; left: 20px; width: 440px; min-width: 0; }
-  .web .panggung img + img, .lebar .panggung img + img { top: 64px; right: 16px; width: 124px; }
   .detail { width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 20px 20px 0 0; }
   .layar { padding: 64px 20px 22px; scroll-padding: 20px; gap: 10px; }
   .layar img { height: min(400px, 46dvh); }
@@ -265,9 +303,8 @@ html:has(.detail[open]) { overflow: hidden; }
   .kolom { width: calc(100% - 40px); }
   .atas { padding-top: 24px; }
   .tempat { display: none; }
-  .kendali { grid-template-columns: 1fr; justify-items: center; gap: 6px; text-align: center; }
-  .kendali .fakta, .kendali .celoteh { text-wrap: balance; }
-  .kendali button { grid-column: 1; margin-top: 8px; }
+  .fakta { font-size: 13px; gap: 5px; }
+  .kendali button { display: block; margin: 6px auto 0; }
   .pembuka { margin-top: 40px; }
   .pembuka, .bagian h2 { font-size: 21px; line-height: 31px; }
   .jemuran { height: 336px; margin-top: 16px; }

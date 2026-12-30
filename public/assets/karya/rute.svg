@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+ <defs>
+  <pattern id="jalan" width="170" height="145" patternUnits="userSpaceOnUse" patternTransform="rotate(-26)">
+   <path stroke="white" stroke-width="6" d="M0 0H170V145H0Z M80 0V145M0 44H80M80 95H170M120 0V95M0 110H80"/>
+  </pattern>
+ </defs>
+ <rect width="500" height="500" fill="url(#jalan)" opacity=".23"/>
+ <path stroke="#ffedaf" stroke-width="12" d="M-20 352 132 278 176 365 420 246 349 100 530 12"/>
+ <circle cx="349" cy="100" r="13" fill="#fa6026" stroke="white" stroke-width="6"/>
+</svg>

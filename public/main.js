@@ -164,18 +164,79 @@
     }, 2600);
   })();
 
-  // tampilan detail proyek
+  // Detail proyek. Posisi gulir galeri menentukan gambar yang aktif, termasuk saat digeser dengan jari.
   var detail = el('detail'), artikel = [].slice.call(detail.querySelectorAll('article')), kini = 0;
+  var pratinjau = el('pratinjau'), galeri, nomor = -1;
+  function tulisGambar() {
+    if (!detail.open || !galeri.clientWidth) return;
+    var i = jepit(Math.round(galeri.scrollLeft / galeri.clientWidth), 0, galeri.children.length - 1);
+    if (i === nomor) return;
+    nomor = i;
+    galeri.querySelectorAll('.potret').forEach(function (img) {
+      img.classList.toggle('aktif', galeri.children[i].contains(img));
+    });
+    var label = document.createElement('b');
+    label.textContent = (i + 1) + ' / ' + galeri.children.length;
+    el('keterangan').replaceChildren(label, galeri.children[i].querySelector('img').alt);
+  }
+  function geserGambar(arah) {
+    var n = galeri.children.length, i = (nomor + arah + n) % n;
+    galeri.scrollTo({ left: i * galeri.clientWidth, behavior: tenang ? 'instant' : 'smooth' });
+  }
+  artikel.forEach(function (a, n) {
+    var layar = a.querySelector('.layar');
+    layar.querySelectorAll('img').forEach(function (img) {
+      var tombol = document.createElement('button'), cetak = document.createElement('span');
+      img.dataset.id = img.alt;
+      tombol.type = 'button';
+      img.replaceWith(tombol); tombol.append(cetak); cetak.append(img);
+      tombol.addEventListener('click', function (e) {
+        if (e.detail && e.target === tombol) return;
+        var besar = pratinjau.querySelector('img');
+        besar.src = img.src; besar.alt = img.alt;
+        pratinjau.setAttribute('aria-label', img.alt);
+        pratinjau.querySelector('button').setAttribute('aria-label', akar.lang === 'id' ? 'Tutup gambar' : 'Close image');
+        pratinjau.showModal();
+        pratinjau.scrollLeft = 0;
+      });
+    });
+    layar.addEventListener('scroll', tulisGambar);
+    baris[n].querySelector('button').addEventListener('click', function () { buka(n); });
+  });
+  function namaProyek(n) {
+    return artikel[(n + artikel.length) % artikel.length].querySelector('h2').textContent;
+  }
   function buka(n) {
     kini = (n + artikel.length) % artikel.length;
     artikel.forEach(function (a, i) { a.hidden = i !== kini; });
     var a = artikel[kini], id = akar.lang === 'id';
-    detail.setAttribute('aria-label', a.querySelector('h2').textContent);
-    [['mundur', 'Proyek sebelumnya', 'Previous project'], ['maju', 'Proyek berikutnya', 'Next project'], ['tutup', 'Tutup', 'Close']].forEach(function (x) { el(x[0]).setAttribute('aria-label', id ? x[1] : x[2]); });
+    galeri = a.querySelector('.layar');
+    galeri.after(el('kendaliGambar'));
+    galeri.querySelectorAll('img').forEach(function (img) {
+      img.alt = id ? img.dataset.id : img.dataset.en;
+      img.closest('button').setAttribute('aria-label', (id ? 'Perbesar ' : 'Enlarge ') + img.alt);
+    });
+    detail.setAttribute('aria-label', namaProyek(kini));
+    el('urutan').textContent = (kini + 1) + ' / ' + artikel.length;
+    el('mundur').querySelector('span').textContent = namaProyek(kini - 1);
+    el('maju').querySelector('span').textContent = namaProyek(kini + 1);
+    detail.querySelector('nav').setAttribute('aria-label', id ? 'Proyek lain' : 'Other projects');
+    el('gambarKiri').setAttribute('aria-label', id ? 'Gambar sebelumnya' : 'Previous image');
+    el('gambarKanan').setAttribute('aria-label', id ? 'Gambar berikutnya' : 'Next image');
+    el('tutup').setAttribute('aria-label', id ? 'Tutup' : 'Close');
     if (!detail.open) { detail.showModal(); if (J) J.jeda(true); }
-    detail.scrollTop = 0; a.querySelector('.layar').scrollLeft = 0;
+    else el('tutup').focus({ preventScroll: true });
+    detail.scrollTop = 0; galeri.scrollLeft = 0; nomor = -1; tulisGambar();
   }
-  baris.forEach(function (li, n) { li.querySelector('button').addEventListener('click', function () { buka(n); }); });
+  el('gambarKiri').addEventListener('click', function () { geserGambar(-1); });
+  el('gambarKanan').addEventListener('click', function () { geserGambar(1); });
+  detail.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (galeri.scrollWidth <= galeri.clientWidth) return;
+    e.preventDefault();
+    geserGambar(e.key === 'ArrowRight' ? 1 : -1);
+  });
+  pratinjau.addEventListener('click', function () { pratinjau.close(); });
   el('mundur').addEventListener('click', function () { buka(kini - 1); });
   el('maju').addEventListener('click', function () { buka(kini + 1); });
   el('tutup').addEventListener('click', function () { detail.close(); });

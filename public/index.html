@@ -249,106 +249,124 @@
 </footer>
 
 <dialog id="detail" class="detail" aria-label="Detail proyek">
-  <div class="tombol">
-    <button type="button" id="mundur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
-    <button type="button" id="maju"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
-    <button type="button" id="tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+  <div class="penutup">
+    <button type="button" id="tutup" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <!-- Kendali ini ditempatkan di bawah galeri proyek yang sedang dibuka. -->
+  <div class="kendali-gambar" id="kendaliGambar">
+    <button type="button" id="gambarKiri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <span id="keterangan" aria-live="polite" aria-atomic="true"></span>
+    <button type="button" id="gambarKanan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
   </div>
   <article hidden>
-    <div class="layar" tabindex="0" role="group" aria-label="OnTime">
-      <img src="assets/karya/ontime-1.webp" width="608" height="1080" alt="Absen masuk dan pulang" loading="lazy">
-      <img src="assets/karya/ontime-2.webp" width="608" height="1080" alt="Pengajuan cuti, lembur, dan tukar shift" loading="lazy">
-      <img src="assets/karya/ontime-3.webp" width="608" height="1080" alt="Persetujuan atasan" loading="lazy">
-      <img src="assets/karya/ontime-4.webp" width="608" height="1080" alt="Jadwal shift tim" loading="lazy">
-    </div>
-    <div class="isi">
+    <header>
+      <img src="assets/karya/ikon-ontime.webp" alt="" width="44" height="44">
       <div><h2>OnTime</h2><p><span data-l="id">Absen, jadwal shift, dan cuti karyawan di banyak outlet</span><span data-l="en">Attendance, shifts and leave for staff across many outlets</span></p></div>
-      <div>
-        <p><span data-l="id">Karyawan absen dari HP di outlet tempatnya bertugas, bisa dengan selfie dan cek lokasi. Cuti, lembur, dan tukar shift diajukan di aplikasi yang sama, lalu disetujui atasannya.</span><span data-l="en">Staff clock in from their phone at the outlet they’re assigned to, with an optional selfie and location check. Leave, overtime and shift swaps are requested in the same app, then approved by their manager.</span></p>
-        <p><span data-l="id">Yang saya bangun: aplikasi Android dan iOS, web admin, dan API-nya.</span><span data-l="en">What I built: the Android and iOS apps, the web admin and the API.</span></p>
-        <p class="teknologi">Laravel, Filament, React Native</p>
-        <div class="tautan">
-          <a href="https://ontime.oceanspace.co.id" target="_blank" rel="noopener">Web admin</a>
-          <a href="https://apps.apple.com/id/app/ontime-by-ocean-space/id6837040264" target="_blank" rel="noopener">App Store</a>
-          <a href="https://play.google.com/store/apps/details?id=co.id.oceanspace.ontime" target="_blank" rel="noopener">Play Store</a>
-        </div>
+    </header>
+    <div class="layar poster" role="group" aria-label="OnTime">
+      <img src="assets/karya/ontime-1.webp" width="608" height="1080" alt="Absen masuk dan pulang" data-en="Clocking in and out" loading="lazy">
+      <img src="assets/karya/ontime-2.webp" width="608" height="1080" alt="Pengajuan cuti, lembur, dan tukar shift" data-en="Leave, overtime and shift swaps" loading="lazy">
+      <img src="assets/karya/ontime-3.webp" width="608" height="1080" alt="Persetujuan atasan" data-en="Manager approvals" loading="lazy">
+      <img src="assets/karya/ontime-4.webp" width="608" height="1080" alt="Jadwal shift tim" data-en="Team shifts" loading="lazy">
+    </div>
+    <div class="isi">
+      <p><span data-l="id">Karyawan absen dari HP di outlet tempatnya bertugas, bisa dengan selfie dan cek lokasi. Cuti, lembur, dan tukar shift diajukan di aplikasi yang sama, lalu disetujui atasannya.</span><span data-l="en">Staff clock in from their phone at the outlet they’re assigned to, with an optional selfie and location check. Leave, overtime and shift swaps are requested in the same app, then approved by their manager.</span></p>
+      <p><span data-l="id">Yang saya bangun: aplikasi Android dan iOS, web admin, dan API-nya.</span><span data-l="en">What I built: the Android and iOS apps, the web admin and the API.</span></p>
+      <p class="teknologi">Laravel, Filament, React Native</p>
+      <div class="tautan">
+        <a href="https://ontime.oceanspace.co.id" target="_blank" rel="noopener">Web admin</a>
+        <a href="https://apps.apple.com/id/app/ontime-by-ocean-space/id6837040264" target="_blank" rel="noopener">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=co.id.oceanspace.ontime" target="_blank" rel="noopener">Play Store</a>
       </div>
     </div>
   </article>
   <article hidden>
-    <div class="layar" tabindex="0" role="group" aria-label="OceanMall">
-      <img src="assets/karya/oceanmall-1.webp" width="1366" height="850" alt="Beranda toko di web" loading="lazy">
-      <img src="assets/karya/oceanmall-3.webp" width="608" height="1322" alt="Beranda toko di aplikasi HP" loading="lazy">
-      <img src="assets/karya/oceanmall-2.webp" width="1366" height="850" alt="Halaman produk" loading="lazy">
-    </div>
-    <div class="isi">
+    <header>
+      <img src="assets/karya/ikon-oceanmall.webp" alt="" width="44" height="44">
       <div><h2>OceanMall</h2><p><span data-l="id">Toko online dengan web dan aplikasi HP sendiri</span><span data-l="en">An online store with its own website and mobile app</span></p></div>
-      <div>
-        <p><span data-l="id">Toko untuk aksesori HP, audio, dan smartwatch. Web dan aplikasinya berbagi satu akun dan satu keranjang, dengan stok dari beberapa gudang.</span><span data-l="en">A store for phone accessories, audio and smartwatches. The website and the app share one account and one cart, with stock from several warehouses.</span></p>
-        <p><span data-l="id">Yang saya bangun: toko di web, aplikasi Android dan iOS, dan panel admin untuk pesanan dan stok.</span><span data-l="en">What I built: the web store, the Android and iOS apps, and the admin panel for orders and stock.</span></p>
-        <p class="teknologi">Laravel, Vue, React Native</p>
-        <div class="tautan">
-          <a href="https://mall.oceanspace.co.id" target="_blank" rel="noopener"><span data-l="id">Buka web</span><span data-l="en">Open website</span></a>
-          <a href="https://play.google.com/store/apps/details?id=id.co.oceanspace.mall" target="_blank" rel="noopener">Play Store</a>
-          <a href="https://github.com/oceanspacedev/oceanmall" target="_blank" rel="noopener">GitHub</a>
-          <p><span data-l="id">Versi iOS belum ada di App Store.</span><span data-l="en">The iOS version isn’t on the App Store yet.</span></p>
-        </div>
+    </header>
+    <div class="layar" role="group" aria-label="OceanMall">
+      <img src="assets/karya/oceanmall-1.webp" width="1366" height="850" alt="Beranda toko di web" data-en="Store homepage on the web" loading="lazy">
+      <img class="potret" src="assets/karya/oceanmall-3.webp" width="608" height="1322" alt="Beranda toko di aplikasi HP" data-en="Store homepage in the app" loading="lazy">
+      <img src="assets/karya/oceanmall-2.webp" width="1366" height="850" alt="Halaman produk" data-en="Product page" loading="lazy">
+    </div>
+    <div class="isi">
+      <p><span data-l="id">Toko untuk aksesori HP, audio, dan smartwatch. Web dan aplikasinya berbagi satu akun dan satu keranjang, dengan stok dari beberapa gudang.</span><span data-l="en">A store for phone accessories, audio and smartwatches. The website and the app share one account and one cart, with stock from several warehouses.</span></p>
+      <p><span data-l="id">Yang saya bangun: toko di web, aplikasi Android dan iOS, dan panel admin untuk pesanan dan stok.</span><span data-l="en">What I built: the web store, the Android and iOS apps, and the admin panel for orders and stock.</span></p>
+      <p class="teknologi">Laravel, Vue, React Native</p>
+      <div class="tautan">
+        <a href="https://mall.oceanspace.co.id" target="_blank" rel="noopener"><span data-l="id">Buka web</span><span data-l="en">Open website</span></a>
+        <a href="https://play.google.com/store/apps/details?id=id.co.oceanspace.mall" target="_blank" rel="noopener">Play Store</a>
+        <a href="https://github.com/oceanspacedev/oceanmall" target="_blank" rel="noopener">GitHub</a>
+        <p><span data-l="id">Versi iOS belum ada di App Store.</span><span data-l="en">The iOS version isn’t on the App Store yet.</span></p>
       </div>
     </div>
   </article>
   <article hidden>
-    <div class="layar" tabindex="0" role="group" aria-label="oceancn">
-      <img src="assets/karya/oceancn-1.webp" width="1366" height="850" alt="Beranda oceancn" loading="lazy">
-      <img src="assets/karya/oceancn-2.webp" width="1366" height="850" alt="Komponen Data Table" loading="lazy">
-      <img src="assets/karya/oceancn-3.webp" width="1366" height="850" alt="Komponen Chart, tampilan gelap" loading="lazy">
-    </div>
-    <div class="isi">
+    <header>
+      <img src="assets/karya/ikon-oceancn.webp" alt="" width="44" height="44">
       <div><h2>oceancn</h2><p><span data-l="id">Komponen UI untuk React, Vue, dan Svelte</span><span data-l="en">UI components for React, Vue and Svelte</span></p></div>
-      <div>
-        <p><span data-l="id">65 komponen dengan nama dan tampilan yang sama di tiga framework, supaya aplikasi yang berbeda tetap terasa satu keluarga. Kodenya masuk ke proyek, jadi bebas diubah.</span><span data-l="en">65 components with the same names and looks in all three frameworks, so different apps still feel like one family. The code lives in your project, so you can change anything.</span></p>
-        <p><span data-l="id">Bisa dipasang lewat AI: cukup tempel satu perintah di Claude Code, Codex, atau Cursor.</span><span data-l="en">AI can install it: paste one prompt into Claude Code, Codex or Cursor.</span></p>
-        <p class="teknologi">TypeScript, React, Vue, Svelte</p>
-        <a href="https://oceanspacedev.github.io/oceancn/" target="_blank" rel="noopener"><span data-l="id">Buka website-nya</span><span data-l="en">Open the website</span></a>
-      </div>
+    </header>
+    <div class="layar" role="group" aria-label="oceancn">
+      <img src="assets/karya/oceancn-1.webp" width="1366" height="850" alt="Beranda oceancn" data-en="oceancn homepage" loading="lazy">
+      <img src="assets/karya/oceancn-2.webp" width="1366" height="850" alt="Komponen Data Table" data-en="Data Table component" loading="lazy">
+      <img src="assets/karya/oceancn-3.webp" width="1366" height="850" alt="Komponen Chart, tampilan gelap" data-en="Chart component in dark mode" loading="lazy">
+    </div>
+    <div class="isi">
+      <p><span data-l="id">65 komponen dengan nama dan tampilan yang sama di tiga framework, supaya aplikasi yang berbeda tetap terasa satu keluarga. Kodenya masuk ke proyek, jadi bebas diubah.</span><span data-l="en">65 components with the same names and looks in all three frameworks, so different apps still feel like one family. The code lives in your project, so you can change anything.</span></p>
+      <p><span data-l="id">Bisa dipasang lewat AI: cukup tempel satu perintah di Claude Code, Codex, atau Cursor.</span><span data-l="en">AI can install it: paste one prompt into Claude Code, Codex or Cursor.</span></p>
+      <p class="teknologi">TypeScript, React, Vue, Svelte</p>
+      <a href="https://oceanspacedev.github.io/oceancn/" target="_blank" rel="noopener"><span data-l="id">Buka website-nya</span><span data-l="en">Open the website</span></a>
     </div>
   </article>
   <article hidden>
-    <div class="layar" tabindex="0" role="group" aria-label="SAM">
-      <img src="assets/karya/sam-1.webp" width="608" height="1080" alt="Tugas hari ini" loading="lazy">
-      <img src="assets/karya/sam-2.webp" width="608" height="1080" alt="Rencana kunjungan" loading="lazy">
-      <img src="assets/karya/sam-3.webp" width="608" height="1080" alt="Check-in dan check-out di outlet" loading="lazy">
-      <img src="assets/karya/sam-4.webp" width="608" height="1080" alt="Riwayat kunjungan" loading="lazy">
-    </div>
-    <div class="isi">
+    <header>
+      <img src="assets/karya/ikon-sam.webp" alt="" width="44" height="44">
       <div><h2>SAM</h2><p><span data-l="id">Rencana kunjungan dan check-in GPS untuk sales lapangan</span><span data-l="en">Visit plans and GPS check-ins for field sales teams</span></p></div>
-      <div>
-        <p><span data-l="id">Sales menyusun rencana kunjungan, check-in di outlet dengan GPS, lalu mencatat hasilnya. Outlet baru didaftarkan langsung dari lapangan, lengkap dengan fotonya. Dipakai tim sales PT Media Selular Indonesia.</span><span data-l="en">Sales reps plan their visits, check in at each outlet by GPS and log the result. New outlets are registered on the spot, photos included. Used by the sales team at PT Media Selular Indonesia.</span></p>
-        <p><span data-l="id">Yang saya bangun: aplikasi Android dan iOS, web admin, dan API-nya.</span><span data-l="en">What I built: the Android and iOS apps, the web admin and the API.</span></p>
-        <p class="teknologi">Laravel, Filament, React Native</p>
-        <div class="tautan">
-          <a href="https://sam.mediaselularindonesia.com" target="_blank" rel="noopener">Web admin</a>
-          <a href="https://apps.apple.com/id/app/sam-sales-assistant-mobile/id6756772767" target="_blank" rel="noopener">App Store</a>
-          <a href="https://play.google.com/store/apps/details?id=com.mediaselularindonesia.sam" target="_blank" rel="noopener">Play Store</a>
-        </div>
+    </header>
+    <div class="layar poster" role="group" aria-label="SAM">
+      <img src="assets/karya/sam-1.webp" width="608" height="1080" alt="Tugas hari ini" data-en="Today’s tasks" loading="lazy">
+      <img src="assets/karya/sam-2.webp" width="608" height="1080" alt="Rencana kunjungan" data-en="Visit plan" loading="lazy">
+      <img src="assets/karya/sam-3.webp" width="608" height="1080" alt="Check-in dan check-out di outlet" data-en="Outlet check-in and check-out" loading="lazy">
+      <img src="assets/karya/sam-4.webp" width="608" height="1080" alt="Riwayat kunjungan" data-en="Visit history" loading="lazy">
+    </div>
+    <div class="isi">
+      <p><span data-l="id">Sales menyusun rencana kunjungan, check-in di outlet dengan GPS, lalu mencatat hasilnya. Outlet baru didaftarkan langsung dari lapangan, lengkap dengan fotonya. Dipakai tim sales PT Media Selular Indonesia.</span><span data-l="en">Sales reps plan their visits, check in at each outlet by GPS and log the result. New outlets are registered on the spot, photos included. Used by the sales team at PT Media Selular Indonesia.</span></p>
+      <p><span data-l="id">Yang saya bangun: aplikasi Android dan iOS, web admin, dan API-nya.</span><span data-l="en">What I built: the Android and iOS apps, the web admin and the API.</span></p>
+      <p class="teknologi">Laravel, Filament, React Native</p>
+      <div class="tautan">
+        <a href="https://sam.mediaselularindonesia.com" target="_blank" rel="noopener">Web admin</a>
+        <a href="https://apps.apple.com/id/app/sam-sales-assistant-mobile/id6756772767" target="_blank" rel="noopener">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=com.mediaselularindonesia.sam" target="_blank" rel="noopener">Play Store</a>
       </div>
     </div>
   </article>
   <article hidden>
-    <div class="layar" tabindex="0" role="group" aria-label="En’s Collections">
-      <img src="assets/karya/ens-1.webp" width="1366" height="850" alt="Beranda En’s Collections" loading="lazy">
-      <img src="assets/karya/ens-2.webp" width="616" height="1092" alt="Beranda di HP" loading="lazy">
-      <img src="assets/karya/ens-3.webp" width="1366" height="850" alt="Panduan memilih cincin nikah" loading="lazy">
+    <header>
+      <img src="assets/karya/ikon-ens.webp" alt="" width="44" height="44">
+      <div><h2>En’s Collections</h2><p><span data-l="id">Website toko emas dan berlian di Cirebon dan Bandung</span><span data-l="en">Site for a gold and diamond jeweller in Cirebon and Bandung</span></p></div>
+    </header>
+    <div class="layar" role="group" aria-label="En’s Collections">
+      <img src="assets/karya/ens-1.webp" width="1366" height="850" alt="Beranda En’s Collections" data-en="En’s Collections homepage" loading="lazy">
+      <img class="potret" src="assets/karya/ens-2.webp" width="616" height="1092" alt="Beranda di HP" data-en="Mobile homepage" loading="lazy">
+      <img src="assets/karya/ens-3.webp" width="1366" height="850" alt="Panduan memilih cincin nikah" data-en="Wedding ring guide" loading="lazy">
     </div>
     <div class="isi">
-      <div><h2>En’s Collections</h2><p><span data-l="id">Website toko emas dan berlian di Cirebon dan Bandung</span><span data-l="en">Site for a gold and diamond jeweller in Cirebon and Bandung</span></p></div>
-      <div>
-        <p><span data-l="id">Toko perhiasan dengan tiga cabang. Situsnya sengaja tanpa harga dan keranjang: tiap koleksi mengarah ke chat WhatsApp atau kunjungan ke toko.</span><span data-l="en">A jeweller with three stores. The site has no prices or cart on purpose: every collection leads to a WhatsApp chat or a store visit.</span></p>
-        <p><span data-l="id">Ada juga panduan memilih cincin dan mengukur ukuran jari.</span><span data-l="en">It also has guides on choosing a ring and finding the right size.</span></p>
-        <p class="teknologi">Rust, React, Tailwind CSS</p>
-        <a href="https://ensjewelry.com" target="_blank" rel="noopener"><span data-l="id">Buka website-nya</span><span data-l="en">Open the website</span></a>
-      </div>
+      <p><span data-l="id">Toko perhiasan dengan tiga cabang. Situsnya sengaja tanpa harga dan keranjang: tiap koleksi mengarah ke chat WhatsApp atau kunjungan ke toko.</span><span data-l="en">A jeweller with three stores. The site has no prices or cart on purpose: every collection leads to a WhatsApp chat or a store visit.</span></p>
+      <p><span data-l="id">Ada juga panduan memilih cincin dan mengukur ukuran jari.</span><span data-l="en">It also has guides on choosing a ring and finding the right size.</span></p>
+      <p class="teknologi">Rust, React, Tailwind CSS</p>
+      <a href="https://ensjewelry.com" target="_blank" rel="noopener"><span data-l="id">Buka website-nya</span><span data-l="en">Open the website</span></a>
     </div>
   </article>
+  <nav class="pindah">
+    <button type="button" id="mundur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span></span></button>
+    <span id="urutan"></span>
+    <button type="button" id="maju"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+  </nav>
+</dialog>
+<dialog id="pratinjau">
+  <button type="button" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <img alt="">
 </dialog>
 <script src="jemuran.js"></script>
 <script src="main.js"></script>
